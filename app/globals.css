@@ -328,6 +328,18 @@ img {
 
   text-align: left;
 }
+.xyz-hero h1 {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 0.25em;
+  row-gap: 0;
+  width: max-content;
+  max-width: 100%;
+}
+
+.xyz-hero h1 > .xyz-heading-last {
+  grid-column: 2;
+}
 
 
 /* =========================================================
@@ -547,6 +559,9 @@ img {
 
     text-align: center;
   }
+  .xyz-hero h1 {
+    margin-inline: auto;
+  }
 
   .xyz-hero-mark {
     order: 1;
@@ -628,11 +643,8 @@ img {
   }
 
   .xyz-hero h1 {
-    margin: 0;
-
-    font-size:
-      clamp(2.7rem, 12vw, 4.5rem);
-
+    margin: 0 auto;
+    font-size: clamp(1rem, 5.8vw, 2rem);
     line-height: 0.95;
   }
 
