@@ -153,6 +153,7 @@ export default function PortfolioPage() {
               </span>
             </div>
 
+            <div className={styles.heroButtonGroup}>
             <div className={styles.heroActions}>
               <a href="#projects" className={styles.primaryButton}>
                 Explore Work →
@@ -171,6 +172,7 @@ export default function PortfolioPage() {
               >
                 OPEN CV <span aria-hidden="true">↗</span>
               </a>
+            </div>
             </div>
           </div>
         </div>

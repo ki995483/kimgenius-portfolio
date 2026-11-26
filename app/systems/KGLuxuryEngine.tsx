@@ -1,9 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import styles from "./kg-luxury-engine.module.css";
 
-type EngineMode = "idle" | "running" | "braking" | "settling";
+type EngineMode = "running" | "braking" | "settling" | "held";
 
 const BLADE_PATH =
   "M -14 -18 C -24 -35 -35 -62 -40 -91 C -44 -113 -29 -127 0 -127 C 29 -127 44 -113 40 -91 C 35 -62 24 -35 14 -18 C 9 -7 5 0 0 0 C -5 0 -9 -7 -14 -18 Z";
@@ -197,13 +197,18 @@ function Propeller({
 }
 
 export default function KGLuxuryEngine() {
-  const [mode, setMode] = useState<EngineMode>("idle");
+  const [mode, setMode] = useState<EngineMode>("running");
   const [rotation, setRotation] = useState(0);
 
-  const modeRef = useRef<EngineMode>("idle");
+  const modeRef = useRef<EngineMode>("running");
   const rotationRef = useRef(0);
   const speedRef = useRef(0);
   const settleTargetRef = useRef(0);
+
+  const restartAfterBrakeRef = useRef(false);
+  const manualHoldRef = useRef(false);
+  const lastStopClickRef = useRef(0);
+  const restartTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     modeRef.current = mode;
@@ -238,7 +243,6 @@ export default function KGLuxuryEngine() {
 
       if (currentMode === "braking") {
         speedRef.current *= Math.pow(0.045, delta);
-
         rotationRef.current += speedRef.current * delta;
 
         setRotation(rotationRef.current);
@@ -264,6 +268,11 @@ export default function KGLuxuryEngine() {
 
     return () => {
       cancelAnimationFrame(frame);
+
+      if (restartTimerRef.current !== null) {
+        window.clearTimeout(restartTimerRef.current);
+        restartTimerRef.current = null;
+      }
     };
   }, []);
 
@@ -272,8 +281,30 @@ export default function KGLuxuryEngine() {
       return;
     }
 
-    window.setTimeout(() => {
-      if (modeRef.current !== "settling") {
+    if (manualHoldRef.current) {
+      modeRef.current = "held";
+      setMode("held");
+      return;
+    }
+
+    if (restartAfterBrakeRef.current) {
+      restartAfterBrakeRef.current = false;
+      speedRef.current = 0;
+      modeRef.current = "running";
+      setMode("running");
+      return;
+    }
+
+    modeRef.current = "held";
+    setMode("held");
+
+    restartTimerRef.current = window.setTimeout(() => {
+      restartTimerRef.current = null;
+
+      if (
+        modeRef.current !== "held" ||
+        manualHoldRef.current
+      ) {
         return;
       }
 
@@ -284,13 +315,53 @@ export default function KGLuxuryEngine() {
   }
 
   function handleTech() {
-    if (mode === "running") {
+    const currentMode = modeRef.current;
+
+    if (currentMode === "running") {
+      lastStopClickRef.current = Date.now();
+      restartAfterBrakeRef.current = false;
+      manualHoldRef.current = false;
+
+      if (restartTimerRef.current !== null) {
+        window.clearTimeout(restartTimerRef.current);
+        restartTimerRef.current = null;
+      }
+
       modeRef.current = "braking";
       setMode("braking");
       return;
     }
 
-    if (mode === "idle") {
+    if (currentMode === "braking" || currentMode === "settling") {
+      const elapsed = Date.now() - lastStopClickRef.current;
+
+      if (elapsed <= 350) {
+        manualHoldRef.current = true;
+        restartAfterBrakeRef.current = false;
+
+        if (restartTimerRef.current !== null) {
+          window.clearTimeout(restartTimerRef.current);
+          restartTimerRef.current = null;
+        }
+
+        return;
+      }
+
+      manualHoldRef.current = false;
+      restartAfterBrakeRef.current = true;
+      return;
+    }
+
+    if (currentMode === "held") {
+      if (restartTimerRef.current !== null) {
+        window.clearTimeout(restartTimerRef.current);
+        restartTimerRef.current = null;
+      }
+
+      manualHoldRef.current = false;
+      restartAfterBrakeRef.current = false;
+      speedRef.current = 0;
+
       modeRef.current = "running";
       setMode("running");
     }
@@ -369,10 +440,10 @@ export default function KGLuxuryEngine() {
             running ? styles.techButtonActive : ""
           }`}
           onClick={handleTech}
-          aria-pressed={running}
+          aria-pressed={mode !== "held"}
         >
           <strong>TECH</strong>
-          <small>{running ? "STOP" : "ACTIVATE"}</small>
+          <small>{mode === "running" || mode === "braking" || mode === "settling" ? "STOP" : "ACTIVATE"}</small>
         </button>
       </div>
 
