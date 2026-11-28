@@ -12,7 +12,7 @@ const statusClasses = {
 
 export default function SystemsPage() {
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} kg-orbital-atmosphere`}>
       <div className={styles.background} aria-hidden="true" />
 
       <div className={styles.container}>

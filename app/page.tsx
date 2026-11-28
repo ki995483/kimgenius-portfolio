@@ -3,15 +3,15 @@ import XYZCore from "./components/XYZCore";
 
 export default function Home() {
   return (
-    <main className="xyz-page">
+    <main className="xyz-page kg-orbital-atmosphere">
       <section className="xyz-hero">
         <div className="xyz-hero-content">
           <p className="xyz-eyebrow">XYZ</p>
 
           <h1>
-            <span>Technology</span>
-            <span>Without Predefined</span>
-            <span className="xyz-heading-last">Limits</span>
+            <span>Welcome</span>
+            <span>to the</span>
+            <span className="xyz-heading-last">beginning</span>
           </h1>
 
           <p className="xyz-description">

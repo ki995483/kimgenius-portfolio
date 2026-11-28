@@ -3,7 +3,7 @@ import styles from "./ai.module.css";
 
 export default function AILaboratoryPage() {
   return (
-    <main className={styles.aiPage}>
+    <main className={`${styles.aiPage} kg-orbital-atmosphere`}>
       <div className={styles.container}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>XYZ / KIMGENIUS — SYSTEM 05</p>
