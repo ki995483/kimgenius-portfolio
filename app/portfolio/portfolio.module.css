@@ -1300,34 +1300,6 @@
   color: var(--text);
 }
 
-/* =========================================================
-   EDUCATION
-   ========================================================= */
-
-.educationTitle {
-  font-size: clamp(2.3rem, 6vw, 5rem);
-
-  line-height: 0.95;
-
-  letter-spacing: -0.055em;
-}
-
-.educationDegree {
-  margin-top: 20px !important;
-
-  color: var(--soft);
-
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.educationDetail {
-  margin-top: 8px !important;
-
-  color: var(--muted);
-
-  font-size: 0.88rem;
-}
 
 /* =========================================================
    CONTACT
@@ -2049,84 +2021,6 @@
   color: var(--text);
 }
 
-/* ---------- EDUCATION ---------- */
-
-.educationCard {
-  display: grid;
-
-  grid-template-columns: 140px minmax(0, 1fr);
-
-  gap: 38px;
-
-  padding: clamp(28px, 5vw, 48px);
-
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.045),
-      rgba(21, 157, 255, 0.025) 48%,
-      var(--surface)
-    );
-
-  box-shadow: var(--shadow-card);
-}
-
-.educationYear {
-  color: var(--blue-bright);
-
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  font-weight: 950;
-  line-height: 1;
-
-  letter-spacing: -0.05em;
-}
-
-.educationContent {
-  min-width: 0;
-}
-
-.educationInstitution {
-  margin-bottom: 13px !important;
-
-  color: var(--blue-bright);
-
-  font-size: 0.65rem;
-  font-weight: 900;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.educationContent h3 {
-  margin-bottom: 10px;
-
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
-  line-height: 1.05;
-
-  letter-spacing: -0.035em;
-}
-
-.educationContent p:not(.educationInstitution) {
-  color: var(--soft);
-
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-
-.educationContent span {
-  display: inline-block;
-
-  margin-top: 10px;
-
-  color: var(--faint);
-
-  font-size: 0.6rem;
-  font-weight: 850;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
 
 /* ---------- CONTACT ---------- */
 
@@ -2229,17 +2123,6 @@
   .sectionDescription {
     grid-column: auto;
   }
-
-  .educationCard {
-    grid-template-columns: 1fr;
-
-    gap: 24px;
-  }
-
-  .educationYear {
-    font-size: 2.7rem;
-  }
-
   .contactCard {
     grid-template-columns: 1fr;
 
@@ -2414,4 +2297,34 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+/* KG_PUBLIC_PROJECTS_DROPDOWN_V1 */
+.searchResults button.searchProjectToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.searchResults button.searchProjectToggle:hover {
+  transform: translateX(3px);
+  border-color: rgba(21, 157, 255, 0.45);
+}
+
+.searchProjectLinks {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 4px 14px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(21, 157, 255, 0.35);
 }
