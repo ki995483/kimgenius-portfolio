@@ -246,7 +246,7 @@ export default function WeatherPage() {
     : "Weather Intelligence";
 
   return (
-    <main className={styles.weatherPage}>
+    <main className={`${styles.weatherPage} kg-orbital-atmosphere`}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/" className={styles.brand}>

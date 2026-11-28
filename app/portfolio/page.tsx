@@ -67,7 +67,7 @@ export default function PortfolioPage() {
 
   return (
     <main
-      className={`${styles.page} ${darkMode ? styles.dark : styles.light}`}
+      className={`${styles.page} ${darkMode ? styles.dark : styles.light} kg-orbital-atmosphere`}
       style={pageStyle}
     >
       <header className={styles.header}>

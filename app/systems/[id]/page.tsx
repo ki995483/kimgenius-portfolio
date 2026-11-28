@@ -26,7 +26,7 @@ export default async function SystemPage({
   }
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} kg-orbital-atmosphere`}>
       <div className={styles.background} aria-hidden="true" />
 
       <div className={styles.container}>

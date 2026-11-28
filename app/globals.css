@@ -195,6 +195,11 @@ img {
    XYZ HERO PAGE
    ========================================================= */
 
+.kg-orbital-atmosphere {
+  position: relative;
+  isolation: isolate;
+}
+
 .xyz-page {
   position: relative;
 
@@ -225,7 +230,7 @@ img {
    XYZ HERO LOCAL ATMOSPHERE
    ========================================================= */
 
-.xyz-page::before {
+.kg-orbital-atmosphere::before {
   content: "";
 
   position: absolute;

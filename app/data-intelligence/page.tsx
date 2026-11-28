@@ -82,7 +82,7 @@ export default function DataIntelligencePage() {
   };
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} kg-orbital-atmosphere`}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a href="/" className={styles.brand}>
