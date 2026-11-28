@@ -10,6 +10,7 @@ export default function PortfolioPage() {
   const [darkMode, setDarkMode] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [projectsOpen, setProjectsOpen] = useState(false);
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -28,17 +29,36 @@ export default function PortfolioPage() {
     };
   }, [searchOpen]);
 
+  // KG_PUBLIC_PROJECTS_DROPDOWN_V1
+  const projectItems = [
+    { label: "Weather Intelligence", href: "/weather" },
+    { label: "AI Learning Lab", href: "/ai" },
+    { label: "Spatial Intelligence", href: "/spatial-intelligence" },
+    { label: "Data Intelligence", href: "/data-intelligence" },
+  ];
+
   const searchItems = [
     { label: "SYSTEMS", href: "/systems" },
     { label: "PROJECTS", href: "#projects" },
     { label: "TECHNOLOGY DOMAINS", href: "#skills" },
-    { label: "EDUCATION", href: "#education" },
+    { label: "KGHQ", href: "#project-06" },
     { label: "PAGES", href: "#about" },
   ];
 
-  const filteredSearchItems = searchItems.filter((item) =>
-    item.label.toLowerCase().includes(searchQuery.trim().toLowerCase()),
+  const normalizedSearchQuery = searchQuery.trim().toLowerCase();
+
+  const filteredProjectItems = projectItems.filter((item) =>
+    item.label.toLowerCase().includes(normalizedSearchQuery),
   );
+
+  const filteredSearchItems = searchItems.filter((item) =>
+    item.label.toLowerCase().includes(normalizedSearchQuery) ||
+    (item.label === "PROJECTS" && filteredProjectItems.length > 0),
+  );
+
+  const showProjectItems =
+    projectsOpen ||
+    (normalizedSearchQuery.length > 0 && filteredProjectItems.length > 0);
 
   const pageStyle = {
     "--portfolio-accent": "#159dff",
@@ -65,7 +85,7 @@ export default function PortfolioPage() {
               <a href="#about">About</a>
               <a href="#skills">Skills</a>
               <a href="#projects">Projects</a>
-              <a href="#education">Education</a>
+              <a href="#project-06">CF &amp; KGHQ</a>
               <a href="#contact">Contact</a>
             </nav>
 
@@ -107,19 +127,55 @@ export default function PortfolioPage() {
 
             <div className={styles.searchResults}>
               {filteredSearchItems.length > 0 ? (
-                filteredSearchItems.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => {
-                      setSearchOpen(false);
-                      setSearchQuery("");
-                    }}
-                  >
-                    <span>{item.label}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                ))
+                filteredSearchItems.map((item) =>
+                  item.label === "PROJECTS" ? (
+                    <div className={styles.searchProjectGroup} key="projects">
+                      <button
+                        type="button"
+                        className={styles.searchProjectToggle}
+                        onClick={() => setProjectsOpen((current) => !current)}
+                        aria-expanded={showProjectItems}
+                      >
+                        <span>PROJECTS</span>
+                        <span aria-hidden="true">
+                          {showProjectItems ? "−" : "+"}
+                        </span>
+                      </button>
+
+                      {showProjectItems && (
+                        <div className={styles.searchProjectLinks}>
+                          {filteredProjectItems.map((project) => (
+                            <Link
+                              key={project.href}
+                              href={project.href}
+                              onClick={() => {
+                                setSearchOpen(false);
+                                setSearchQuery("");
+                                setProjectsOpen(false);
+                              }}
+                            >
+                              <span>{project.label}</span>
+                              <span aria-hidden="true">→</span>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setSearchQuery("");
+                        setProjectsOpen(false);
+                      }}
+                    >
+                      <span>{item.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  ),
+                )
               ) : (
                 <p>No matching destination.</p>
               )}
@@ -549,7 +605,7 @@ export default function PortfolioPage() {
             </article>
 
             {/* PROJECT 06 — CASHFLOW */}
-            <article className={styles.projectCard}>
+            <article className={styles.projectCard} id="project-06">
               <div className={styles.projectTop}>
                 <div>
                   <span className={styles.projectNumber}>PROJECT 06</span>
@@ -618,42 +674,12 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <section className={styles.section} id="education">
-        <div className={styles.shell}>
-          <div className={styles.sectionHeading}>
-            <p className={styles.sectionLabel}>
-              03 — EDUCATION
-            </p>
-
-            <h2 className={styles.sectionTitle}>
-              Academic foundation.
-            </h2>
-          </div>
-
-          <article className={styles.educationCard}>
-            <div className={styles.educationYear}>2027</div>
-
-            <div className={styles.educationContent}>
-              <p className={styles.educationInstitution}>
-                Kibabii University
-              </p>
-
-              <h3>Bachelor of Education (Arts)</h3>
-
-              <p>Geography &amp; Kiswahili</p>
-
-              <span>Graduation: 2027</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section className={styles.section} id="contact">
         <div className={styles.shell}>
           <div className={styles.contactCard}>
             <div>
               <p className={styles.sectionLabel}>
-                04 — CONNECT
+                03 — CONNECT
               </p>
 
               <h2 className={styles.contactTitle}>
