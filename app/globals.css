@@ -334,16 +334,9 @@ img {
   text-align: left;
 }
 .xyz-hero h1 {
-  display: grid;
-  grid-template-columns: max-content max-content;
-  column-gap: 0.25em;
-  row-gap: 0;
   width: max-content;
   max-width: 100%;
-}
-
-.xyz-hero h1 > .xyz-heading-last {
-  grid-column: 2;
+  text-align: center;
 }
 
 
@@ -649,7 +642,7 @@ img {
 
   .xyz-hero h1 {
     margin: 0 auto;
-    font-size: clamp(1rem, 5.8vw, 2rem);
+    font-size: clamp(2.7rem, 12vw, 4.5rem);
     line-height: 0.95;
   }
 
@@ -781,11 +774,7 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
-@media (max-width: 640px) {
-  .xyz-hero h1 {
-    text-align: left;
-  }
-}
+
 /* =========================================================
    KG_HOME_MOBILE_CORE_SCALE_V1
    MOBILE ONLY — PRESERVE DESKTOP FOUNDATION
