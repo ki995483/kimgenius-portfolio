@@ -9,9 +9,9 @@ export default function Home() {
           <p className="xyz-eyebrow">XYZ</p>
 
           <h1>
-            <span>Technology</span>
-            <span>Without Predefined</span>
-            <span className="xyz-heading-last">Limits</span>
+            Welcome to the
+            <br />
+            beginning
           </h1>
 
           <p className="xyz-description">
