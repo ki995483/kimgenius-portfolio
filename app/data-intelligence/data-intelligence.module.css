@@ -662,3 +662,444 @@
     animation: none;
   }
 }
+
+/* =========================================================
+   PROJECT 04 DATA WORKSPACE
+   ========================================================= */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 18px;
+  margin: 34px 0 26px;
+}
+
+.uploadPanel,
+.datasetPanel,
+.analysisPanel,
+.toolsPanel {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid rgba(110, 160, 220, 0.16);
+  border-radius: 16px;
+  background: rgba(10, 17, 29, 0.76);
+}
+
+.panelKicker {
+  margin: 0 0 12px;
+  color: #76b7ff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.uploadPanel h3,
+.datasetPanel h3,
+.analysisPanel h3,
+.toolsPanel h3 {
+  margin: 0 0 12px;
+  color: #f2f6fc;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.panelDescription,
+.emptyState {
+  color: rgba(205, 218, 236, 0.66);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.uploadFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 16px 0;
+}
+
+.field > span {
+  color: rgba(190, 209, 233, 0.62);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.field select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 36px 12px 12px;
+  border: 1px solid rgba(116, 164, 220, 0.25);
+  border-radius: 8px;
+  outline: none;
+  background: #0c1727;
+  color: #e7f1ff;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.field select:focus-visible,
+.filePicker:focus-within,
+.toolActions button:focus-visible,
+.portfolioReturn a:focus-visible {
+  outline: 2px solid #72b8ff;
+  outline-offset: 3px;
+}
+
+.filePicker {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px dashed rgba(106, 174, 255, 0.55);
+  border-radius: 9px;
+  background: rgba(38, 104, 180, 0.1);
+  color: #a9d2ff;
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.filePicker input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.securityNote,
+.mutedNote {
+  color: rgba(184, 202, 226, 0.52);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+.datasetMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 16px 0;
+}
+
+.datasetMeta span {
+  padding: 6px 9px;
+  border: 1px solid rgba(111, 166, 230, 0.2);
+  border-radius: 5px;
+  color: #9ecbff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.workspaceMessage {
+  margin: 18px 0 0;
+  color: #a8c9ec;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.issueList {
+  margin-top: 14px;
+  padding: 12px;
+  border-left: 2px solid #e4a65c;
+  background: rgba(180, 112, 37, 0.08);
+}
+
+.issueList p {
+  margin: 5px 0;
+  color: #e7c99f;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.issueList strong {
+  margin-right: 5px;
+  font-size: 0.62rem;
+}
+
+.analysisGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.summaryGrid > div {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid rgba(113, 161, 221, 0.13);
+  border-radius: 8px;
+  background: rgba(22, 38, 59, 0.45);
+}
+
+.summaryGrid span {
+  color: rgba(186, 205, 231, 0.56);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.summaryGrid strong {
+  color: #e7f2ff;
+  font-size: 1.12rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.categoryList {
+  display: grid;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.categoryRow > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  color: #d4e4f8;
+  font-size: 0.74rem;
+}
+
+.categoryRow strong {
+  color: #9bcaff;
+  font-variant-numeric: tabular-nums;
+}
+
+.categoryTrack {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(123, 157, 198, 0.14);
+}
+
+.categoryTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #277bd0, #82c4ff);
+}
+
+.chartBars {
+  display: flex;
+  height: 190px;
+  align-items: flex-end;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 12px 8px 0;
+  border-bottom: 1px solid rgba(126, 166, 215, 0.22);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 46px,
+    rgba(117, 158, 210, 0.09) 47px,
+    transparent 48px
+  );
+}
+
+.chartColumn {
+  display: flex;
+  height: 100%;
+  flex: 1 1 0;
+  align-items: flex-end;
+  min-width: 2px;
+}
+
+.chartColumn span {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #8bcaff, #236bb5);
+  opacity: 0.88;
+}
+
+.tableSection {
+  margin-top: 64px;
+}
+
+.dataTableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dataTable {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dataTable th,
+.dataTable td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(125, 160, 205, 0.12);
+  color: #d3dfed;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.dataTable th {
+  background: rgba(37, 77, 121, 0.16);
+  color: #a8cfff;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+}
+
+.dataTable th small {
+  display: block;
+  margin-top: 5px;
+  color: rgba(181, 205, 233, 0.48);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.dataTable tbody tr:hover {
+  background: rgba(70, 125, 190, 0.07);
+}
+
+.toolsPanel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.toolActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.toolActions button {
+  min-height: 40px;
+  padding: 10px 13px;
+  border: 1px solid rgba(110, 173, 244, 0.35);
+  border-radius: 7px;
+  background: rgba(36, 103, 176, 0.17);
+  color: #b7d9ff;
+  cursor: pointer;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.toolActions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.toolActions .secondaryAction {
+  border-color: rgba(163, 180, 202, 0.2);
+  background: transparent;
+  color: #aab9cc;
+}
+
+.portfolioReturn {
+  padding: 10px 0 30px;
+}
+
+.portfolioReturn .container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.portfolioReturn a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgba(105, 169, 239, 0.38);
+  border-radius: 7px;
+  background: rgba(35, 93, 157, 0.12);
+  color: #b8d9ff;
+  font-size: 0.66rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.portfolioReturn a:hover {
+  border-color: rgba(130, 194, 255, 0.8);
+  background: rgba(42, 111, 185, 0.22);
+}
+
+@media (max-width: 800px) {
+  .workspace,
+  .analysisGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolsPanel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolActions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .uploadPanel,
+  .datasetPanel,
+  .analysisPanel,
+  .toolsPanel {
+    padding: 19px;
+  }
+
+  .uploadFields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolActions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .toolActions button {
+    width: 100%;
+  }
+
+  .portfolioReturn .container {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolioReturn a {
+    transition: none;
+  }
+}
