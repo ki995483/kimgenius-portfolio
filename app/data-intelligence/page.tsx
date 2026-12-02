@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./data-intelligence.module.css";
 
 import type {
@@ -198,7 +199,12 @@ export default function DataIntelligencePage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link href="/" className={styles.brand}>$1</Link>
+          <Link href="/" className={styles.brand} aria-label="XYZ Home">
+            <span className={styles.brandMark}>
+              <Image src="/XYZ_Official_Icon.png" alt="XYZ" width={28} height={28} />
+            </span>
+            <span>XYZ</span>
+          </Link>
           <span className={styles.status}>
             <span className={styles.statusDot} />
             LOCAL WORKSPACE
@@ -550,7 +556,7 @@ export default function DataIntelligencePage() {
       <footer className={styles.footer}>
         <div className={styles.container}>
           <span>© 2026 KIMGENIUS • XYZ DATA INTELLIGENCE</span>
-          <Link href="/">$1</Link>
+          <Link href="/">XYZ</Link>
         </div>
       </footer>
     </main>
