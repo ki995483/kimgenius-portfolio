@@ -493,7 +493,7 @@ export default function PortfolioPage() {
                 <div>
                   <span className={styles.projectNumber}>PROJECT 04</span>
                   <span className={styles.projectStatus}>
-                    SYSTEM IN BUILD
+                    SYSTEM ONLINE
                   </span>
                 </div>
 
@@ -506,34 +506,20 @@ export default function PortfolioPage() {
                 <h3>Data Intelligence</h3>
 
                 <p>
-                  A data intelligence system focused on transforming structured
-                  information into analytical views, patterns, insights and
-                  decision-support outputs.
+                  A structured data intelligence platform for CSV and JSON
+                  ingestion, data cleaning, validation, statistical analysis,
+                  visualization and predictive decision-support insights.
                 </p>
-
-                <div className={styles.projectProgress}>
-                  <div className={styles.progressHeader}>
-                    <span>Progress</span>
-                    <strong>30%</strong>
-                  </div>
-
-                  <div className={styles.progressTrack}>
-                    <div
-                      className={styles.progressFill}
-                      style={{ width: "30%" }}
-                    />
-                  </div>
-                </div>
-
                 <div className={styles.projectMeta}>
-                  DATA • ANALYTICS • VISUALIZATION • INSIGHTS
+                  DATASETS • ANALYTICS • STATISTICS • VISUALIZATION • PREDICTION
                 </div>
 
                 <div className={styles.projectTech}>
-                  <span>DATA ANALYSIS</span>
+                  <span>CSV / JSON</span>
+                  <span>DATA CLEANING</span>
+                  <span>STATISTICS</span>
                   <span>VISUALIZATION</span>
-                  <span>INSIGHTS</span>
-                  <span>DECISION SUPPORT</span>
+                  <span>PREDICTIVE ANALYTICS</span>
                 </div>
 
                 <div className={styles.projectActions}>
