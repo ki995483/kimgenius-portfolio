@@ -444,7 +444,7 @@ export default function PortfolioPage() {
               <div className={styles.projectBody}>
                 <h3>Spatial Intelligence</h3>
 
-                                <p>
+                <p>
                   GIS, mapping, spatial analysis and remote sensing — turning place into intelligence.
                 </p>
 
