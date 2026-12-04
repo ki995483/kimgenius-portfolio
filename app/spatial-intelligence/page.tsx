@@ -108,6 +108,14 @@ export default function SpatialIntelligencePage() {
           <Link href="/data-intelligence">DATA INTELLIGENCE</Link>
         </nav>
       </div>
+      <Link
+        href="/portfolio"
+        className={styles.backToPortfolio}
+        aria-label="Back to portfolio"
+      >
+        <span aria-hidden="true">←</span>
+        BACK TO PORTFOLIO
+      </Link>
     </main>
   );
 }

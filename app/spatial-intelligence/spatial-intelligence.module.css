@@ -230,3 +230,236 @@
     line-height: 1.8;
   }
 }
+.backToPortfolio {
+  position: fixed;
+  right: max(1.5rem, env(safe-area-inset-right));
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(70, 181, 255, 0.38);
+  border-radius: 999px;
+  background: rgba(7, 13, 21, 0.92);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.38), 0 0 24px rgba(0, 157, 255, 0.1);
+  color: #d9efff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  backdrop-filter: blur(14px);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.backToPortfolio span {
+  color: #59bdff;
+  font-size: 1rem;
+}
+
+.backToPortfolio:hover {
+  transform: translateY(-2px);
+  border-color: rgba(70, 181, 255, 0.75);
+  background: rgba(10, 27, 43, 0.96);
+}
+
+.backToPortfolio:focus-visible,
+.footerLink:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid #69c4ff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .aiPage {
+    padding-inline: 5vw;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 2rem;
+  }
+
+  .heroIndex {
+    padding: 1.2rem;
+  }
+
+  .indexOrb {
+    width: 82px;
+    height: 82px;
+  }
+
+  .researchCard {
+    grid-column: span 3;
+  }
+
+  .researchCard:nth-child(4),
+  .researchCard:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .aiPage {
+    padding: 1.1rem 1.2rem 6.5rem;
+  }
+
+  .topbar {
+    min-height: 52px;
+  }
+
+  .brandName {
+    font-size: 0.61rem;
+  }
+
+  .systemCode {
+    max-width: 130px;
+    font-size: 0.55rem;
+    line-height: 1.5;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 4.5rem 0 3rem;
+  }
+
+  .title {
+    font-size: clamp(3rem, 13vw, 5rem);
+  }
+
+  .intro {
+    margin-top: 1.5rem;
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .heroMeta {
+    align-items: flex-start;
+    font-size: 0.55rem;
+    line-height: 1.6;
+  }
+
+  .heroIndex {
+    display: grid;
+    grid-template-columns: 66px 1fr;
+    align-items: center;
+    column-gap: 1rem;
+    padding: 1rem;
+  }
+
+  .indexOrb {
+    grid-row: span 3;
+    width: 62px;
+    height: 62px;
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .indexLabel {
+    align-self: end;
+    margin-bottom: 0.25rem;
+  }
+
+  .indexValue {
+    font-size: 1.65rem;
+  }
+
+  .indexNote {
+    margin-top: 0.25rem;
+    font-size: 0.72rem;
+  }
+
+  .statusGrid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    margin-bottom: 4.5rem;
+  }
+
+  .statusCard {
+    min-height: 0;
+    padding: 1.35rem;
+  }
+
+  .cardTopline {
+    margin-bottom: 1.5rem;
+  }
+
+  .statusCard p {
+    font-size: 0.84rem;
+  }
+
+  .research {
+    margin-bottom: 3.5rem;
+  }
+
+  .sectionHeading {
+    display: block;
+  }
+
+  .sectionAside {
+    margin-top: 0.8rem;
+    text-align: left;
+  }
+
+  .researchGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .researchCard,
+  .researchCard:nth-child(4),
+  .researchCard:nth-child(5) {
+    grid-column: auto;
+    min-height: 0;
+    padding: 1.25rem;
+  }
+
+  .researchCardTop {
+    margin-bottom: 1.35rem;
+  }
+
+  .direction {
+    padding: 1.5rem 0;
+  }
+
+  .directionStatement {
+    font-size: 0.75rem;
+    line-height: 2;
+  }
+
+  .directionStatement span {
+    padding-inline: 0.2rem;
+  }
+
+  .footer {
+    gap: 1rem 1.2rem;
+    padding-top: 1.5rem;
+  }
+
+  .footerNote {
+    width: 100%;
+    margin: 0;
+  }
+
+  .backToPortfolio {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.59rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .researchCard,
+  .backToPortfolio,
+  .footerLink {
+    transition: none;
+  }
+
+  .researchCard:hover,
+  .backToPortfolio:hover {
+    transform: none;
+  }
+}
