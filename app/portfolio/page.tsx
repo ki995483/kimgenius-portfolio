@@ -391,9 +391,8 @@ export default function PortfolioPage() {
                 <h3>AI Learning Laboratory</h3>
 
                 <p>
-                  An experimental AI environment exploring artificial
-                  intelligence, prompt engineering, automation concepts and
-                  intelligent workflows.
+                  An experimental environment for artificial intelligence,
+                  interface design, prompt systems and intelligent workflows.
                 </p>
 
                 <div className={styles.projectProgress}>
@@ -411,7 +410,7 @@ export default function PortfolioPage() {
                 </div>
 
                 <div className={styles.projectMeta}>
-                  AI • PROMPT ENGINEERING • AUTOMATION
+                  AI RESEARCH • UX/UI DESIGN • INTELLIGENT WORKFLOWS
                 </div>
 
                 <div className={styles.projectTech}>
@@ -423,7 +422,7 @@ export default function PortfolioPage() {
 
                 <div className={styles.projectActions}>
                   <Link href="/ai" className={styles.projectButton}>
-                    OPEN SYSTEM →
+                    ENTER LAB →
                   </Link>
                 </div>
               </div>
