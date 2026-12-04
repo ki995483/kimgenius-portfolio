@@ -433,7 +433,7 @@ export default function PortfolioPage() {
               <div className={styles.projectTop}>
                 <div>
                   <span className={styles.projectNumber}>PROJECT 03</span>
-                  <span className={styles.projectStatus}>BUILDING</span>
+                  <span className={styles.projectStatus}>SYSTEM ONLINE</span>
                 </div>
 
                 <div className={styles.projectMark} aria-hidden="true">
@@ -442,36 +442,20 @@ export default function PortfolioPage() {
               </div>
 
               <div className={styles.projectBody}>
-                <h3>Spatial Intelligence Systems</h3>
+                <h3>Spatial Intelligence</h3>
 
-                <p>
-                  GIS and spatial intelligence work covering digital mapping,
-                  spatial analysis, environmental interpretation and remote
-                  sensing.
+                                <p>
+                  GIS, mapping, spatial analysis and remote sensing — turning place into intelligence.
                 </p>
 
-                <div className={styles.projectProgress}>
-                  <div className={styles.progressHeader}>
-                    <span>Progress</span>
-                    <strong>36%</strong>
-                  </div>
-
-                  <div className={styles.progressTrack}>
-                    <div
-                      className={styles.progressFill}
-                      style={{ width: "36%" }}
-                    />
-                  </div>
-                </div>
-
                 <div className={styles.projectMeta}>
-                  GIS • QGIS • ARCGIS • REMOTE SENSING
+                  LOCATION / DATA / ANALYSIS / INTELLIGENCE
                 </div>
 
                 <div className={styles.projectTech}>
                   <span>GIS</span>
-                  <span>QGIS</span>
-                  <span>ARCGIS</span>
+                  <span>MAPPING</span>
+                  <span>SPATIAL ANALYSIS</span>
                   <span>REMOTE SENSING</span>
                 </div>
 
