@@ -9,8 +9,14 @@ export default function Home() {
           <p className="xyz-eyebrow">XYZ</p>
 
           <h1>
-            Welcome to the
-            <br />
+            Welcome to
+            <span className="xyz-desktop-only">
+              <br />
+              the
+              <br />
+            </span>
+            <span className="xyz-mobile-only"> the</span>
+            <br className="xyz-mobile-only" />
             beginning
           </h1>
 

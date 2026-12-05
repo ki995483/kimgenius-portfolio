@@ -793,3 +793,31 @@ img {
 }
 
 /* ---------- END KG_HOME_MOBILE_CORE_SCALE_V1 ---------- */
+/* Desktop-only homepage hero typography.
+   Existing tablet and mobile rules are intentionally preserved. */
+.xyz-desktop-only {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .xyz-desktop-only {
+    display: inline;
+  }
+
+  .xyz-mobile-only {
+    display: none;
+  }
+
+  .xyz-hero-content {
+    text-align: left;
+  }
+
+  .xyz-hero h1 {
+    width: max-content;
+    max-width: 100%;
+    margin: 0;
+    text-align: left;
+    font-size: clamp(3.75rem, 5.2vw, 5.25rem);
+    line-height: 0.96;
+  }
+}
